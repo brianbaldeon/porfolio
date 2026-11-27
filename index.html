@@ -34,11 +34,11 @@
       (function () {
         try {
           var saved = localStorage.getItem('theme');
-          if (saved !== 'light') {
+          if (saved === 'dark') {
             document.documentElement.classList.add('dark');
           }
         } catch (e) {
-          document.documentElement.classList.add('dark');
+          // sin localStorage: tema claro por defecto
         }
       })();
     </script>

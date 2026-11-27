@@ -1,21 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --bg-primary: #34495e;
-    --bg-secondary: #2c3e50;
-    --bg-card: #ecf0f1;
-    --text-primary: #ecf0f1;
-    --text-secondary: #7f8c8d;
-    --text-on-card: #34495e;
-    --accent: #1abc9c;
-    --premium: #8e44ad;
-  }
-
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
@@ -25,42 +14,117 @@
 
   body {
     margin: 0;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    @apply bg-paper font-sans text-ink dark:bg-ink-deep dark:text-paper;
   }
 
   ::selection {
-    background: #1abc9c;
-    color: #ecf0f1;
+    @apply bg-gold text-ink;
   }
 }
 
 @layer components {
-  .section-padding {
-    @apply px-5 py-14 sm:px-6 sm:py-16 md:px-12 md:py-24 lg:px-20 lg:py-28;
-  }
-
   .container-custom {
-    @apply mx-auto max-w-7xl;
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
   }
 
-  .card-base {
-    @apply rounded-2xl bg-cloud p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 dark:bg-primary dark:text-cloud;
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+
+  /* Tarjeta base: papel claro con borde fino */
+  .panel {
+    @apply rounded-2xl border border-paper-line bg-paper-light shadow-card dark:border-white/10 dark:bg-ink-light;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-bold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-ink hover:-translate-y-0.5 hover:bg-gold-light;
+  }
+  .btn-outline-light {
+    @apply btn border border-paper/40 text-paper hover:-translate-y-0.5 hover:border-gold hover:text-gold;
+  }
+  .btn-ink {
+    @apply btn bg-ink text-paper hover:-translate-y-0.5 hover:bg-ink-light dark:bg-gold dark:text-ink dark:hover:bg-gold-light;
+  }
+  .btn-outline {
+    @apply btn border border-ink/20 text-ink hover:-translate-y-0.5 hover:border-ink dark:border-paper/25 dark:text-paper dark:hover:border-gold dark:hover:text-gold;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-paper-line bg-paper px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-soft/60 focus:border-gold focus:ring-2 focus:ring-gold/30 dark:border-white/10 dark:bg-ink-deep dark:text-paper dark:placeholder:text-paper/40;
+  }
+
+  .chip {
+    @apply rounded-full border border-paper-line bg-paper px-3 py-1 text-xs font-semibold text-ink dark:border-white/10 dark:bg-ink-deep dark:text-paper;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
-
 ::-webkit-scrollbar-track {
   background: #2c3e50;
 }
-
 ::-webkit-scrollbar-thumb {
   background: #1abc9c;
   border-radius: 5px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
   background: #16a085;
+}
+
+/* ---------- Cambio de tema con efecto luna (View Transitions) ----------
+   El tema nuevo aparece como una luna creciente que nace en el botón y
+   crece hasta cubrir la pantalla. Las variables se animan desde ThemeContext. */
+@property --moon-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --moon-o {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.moon-transition::view-transition-new(root) {
+  /* círculo principal MENOS un círculo desplazado = luna creciente */
+  -webkit-mask-image:
+    radial-gradient(circle at var(--moon-x) var(--moon-y), #000 calc(var(--moon-r) - 1px), transparent var(--moon-r)),
+    radial-gradient(
+      circle at calc(var(--moon-x) + var(--moon-o)) calc(var(--moon-y) - var(--moon-o)),
+      #000 calc(var(--moon-r) - 1px),
+      transparent var(--moon-r)
+    );
+  -webkit-mask-composite: source-out;
+  mask-image:
+    radial-gradient(circle at var(--moon-x) var(--moon-y), #000 calc(var(--moon-r) - 1px), transparent var(--moon-r)),
+    radial-gradient(
+      circle at calc(var(--moon-x) + var(--moon-o)) calc(var(--moon-y) - var(--moon-o)),
+      #000 calc(var(--moon-r) - 1px),
+      transparent var(--moon-r)
+    );
+  mask-composite: subtract;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
 }

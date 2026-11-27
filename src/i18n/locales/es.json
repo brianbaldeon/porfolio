@@ -6,16 +6,20 @@
     "experience": "Experiencia",
     "contact": "Contacto",
     "menu": "Menú",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "services": "Servicios"
   },
   "hero": {
     "greeting": "Hola, soy",
     "name": "Brian Baldeón",
     "role": "Licenciado en Tecnologías Digitales",
-    "tagline": "Full Stack Developer especializado en construir soluciones digitales escalables con React, Node.js, Python e Inteligencia Artificial.",
-    "cta_contact": "Contáctame",
-    "cta_projects": "Ver proyectos",
-    "available": "Disponible para nuevos proyectos"
+    "tagline": "Licenciado en Tecnologías Digitales. Construyo sitios, aplicaciones web y automatizaciones con IA que resuelven problemas reales de negocio.",
+    "cta_contact": "Contactame",
+    "cta_projects": "Ver mi trabajo",
+    "available": "Disponible para nuevos proyectos",
+    "eyebrow": "Full Stack Developer · IA & Automatización",
+    "first_name": "Brian",
+    "last_name": "Baldeón"
   },
   "about": {
     "title": "Sobre mí",
@@ -25,20 +29,45 @@
     "p3": "Apasionado por el aprendizaje continuo, el código limpio y las arquitecturas que escalan.",
     "stat_projects": "Proyectos",
     "stat_years": "Años exp.",
-    "stat_techs": "Tecnologías"
+    "stat_techs": "Tecnologías",
+    "facts": [
+      {
+        "label": "Ubicación",
+        "value": "Argentina · Trabajo remoto"
+      },
+      {
+        "label": "Experiencia",
+        "value": "3+ años"
+      },
+      {
+        "label": "Formación",
+        "value": "Lic. en Tecnologías Digitales (UNICABA) · Téc. en Desarrollo Web (UNER)"
+      },
+      {
+        "label": "Especialidad",
+        "value": "Full Stack, IA y automatización"
+      }
+    ]
   },
   "skills": {
-    "title": "Skills",
-    "subtitle": "Mi stack tecnológico",
+    "title": "Habilidades y tecnologías",
+    "subtitle": "Las herramientas con las que trabajo todos los días.",
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Bases de datos",
     "cloud": "Cloud & IA",
-    "languages": "Lenguajes"
+    "languages": "Lenguajes",
+    "proficiency": "Dominio",
+    "learning": "Aprendiendo y mejorando continuamente",
+    "levels": {
+      "expert": "Experto",
+      "advanced": "Avanzado",
+      "intermediate": "Intermedio"
+    }
   },
   "projects": {
-    "title": "Proyectos",
-    "subtitle": "Trabajos destacados",
+    "title": "Proyectos destacados",
+    "subtitle": "Otros proyectos",
     "view_code": "Ver código",
     "view_demo": "Ver demo",
     "items": {
@@ -58,7 +87,49 @@
         "title": "Automatizaciones n8n",
         "description": "Workflows automatizados para scraping, CRM y notificaciones."
       }
-    }
+    },
+    "demos": {
+      "title": "Landing pages para emprendimientos",
+      "subtitle": "Demos para estudios de uñas: tres estilos y tres stacks distintos, con reservas por WhatsApp, Instagram y cursos con Mercado Pago.",
+      "badge": "Demo",
+      "soon": "Demo online próximamente",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "goto": "Ir a la demo",
+      "items": {
+        "nails1": {
+          "title": "Lumière Nails",
+          "description": "Landing minimalista y ultra liviana: carga casi instantánea y excelente SEO, ideal para un estudio que recién arranca.",
+          "features": [
+            "Reserva directa por WhatsApp e Instagram",
+            "Servicios con precios y cursos con pago por Mercado Pago",
+            "Imágenes optimizadas a WebP automáticamente",
+            "Métricas de visitas con Cloudflare Analytics"
+          ]
+        },
+        "nails2": {
+          "title": "Rosé Studio",
+          "description": "Sitio editorial con animaciones suaves, transiciones entre páginas y una galería grande pensada para lucir los trabajos.",
+          "features": [
+            "Galería con filtros y vista ampliada con zoom",
+            "Transiciones animadas entre páginas (View Transitions)",
+            "Formulario que arma el turno y lo envía por WhatsApp",
+            "Animaciones al hacer scroll y carrusel de reseñas"
+          ]
+        },
+        "nails3": {
+          "title": "Atelier Noir",
+          "description": "Estética de lujo para estudios boutique con academia: componentes accesibles y una experiencia premium en cualquier pantalla.",
+          "features": [
+            "Cursos organizados en pestañas con inscripción online",
+            "Preguntas frecuentes en acordeón",
+            "Carruseles de trabajos destacados y reseñas",
+            "Galería con lightbox y animaciones sutiles"
+          ]
+        }
+      }
+    },
+    "view_all": "Ver todos"
   },
   "experience": {
     "title": "Experiencia",
@@ -92,16 +163,125 @@
     "email": "Email",
     "email_placeholder": "tu@email.com",
     "message": "Mensaje",
-    "message_placeholder": "Cuéntame sobre tu proyecto...",
+    "message_placeholder": "¿Qué necesitás resolver? ¿Cuál es tu idea?",
     "send": "Enviar mensaje",
     "sending": "Enviando...",
     "success": "¡Mensaje enviado! Te responderé pronto.",
     "error": "Hubo un error. Escríbeme directo por WhatsApp o email.",
     "or": "o",
-    "whatsapp": "Hablamos por WhatsApp"
+    "whatsapp": "Hablamos por WhatsApp",
+    "info_title": "Información de contacto",
+    "info_subtitle": "No dudes en escribirme por cualquiera de estos canales.",
+    "together_title": "Trabajemos juntos",
+    "together_text": "Ya sea que tengas un proyecto en mente o simplemente quieras conectar, me encantaría saber de vos. Siempre estoy abierto a nuevos proyectos e ideas.",
+    "form_title": "Contame de tu proyecto",
+    "form_subtitle": "Completá esto y te respondo personalmente, normalmente dentro de las 24 horas hábiles.",
+    "company": "Empresa",
+    "phone": "Teléfono",
+    "optional": "opcional",
+    "interest": "¿Qué te interesa?",
+    "interest_placeholder": "Todavía no sé",
+    "interests": [
+      "Landing page o sitio web",
+      "Aplicación web a medida",
+      "Automatización / IA",
+      "Backend o base de datos",
+      "Mantenimiento o soporte",
+      "Otro"
+    ]
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
-    "built": "Construido con React + Vite + Tailwind"
+    "built": "Diseñado y construido con React y Tailwind"
+  },
+  "services": {
+    "title": "En qué te puedo ayudar",
+    "subtitle": "Cada servicio arranca de un problema, no de una tecnología. Si el tuyo no está en la lista, escribime y lo vemos.",
+    "col_service": "Servicio",
+    "col_solves": "Qué resuelve",
+    "cta": "Consultar",
+    "note": "El alcance, el plazo y el precio dependen de cada caso: contame el tuyo y te paso un presupuesto.",
+    "groups": [
+      {
+        "id": "web",
+        "title": "Sitios y aplicaciones web",
+        "items": [
+          {
+            "name": "Landing page para emprendimientos",
+            "solves": "Tener presencia online rápida, linda y que convierta visitas en consultas"
+          },
+          {
+            "name": "Sitio institucional",
+            "solves": "Mostrar tu empresa o servicio con una imagen profesional"
+          },
+          {
+            "name": "Tienda online",
+            "solves": "Vender por internet con pagos integrados"
+          },
+          {
+            "name": "Aplicación web a medida",
+            "solves": "Un proceso interno que hoy vive en planillas, papel o mensajes"
+          }
+        ]
+      },
+      {
+        "id": "automation",
+        "title": "Automatización e IA",
+        "items": [
+          {
+            "name": "Workflows con n8n",
+            "solves": "Tareas repetitivas que alguien hace a mano todos los días"
+          },
+          {
+            "name": "Chatbots y agentes de IA",
+            "solves": "Responder consultas frecuentes las 24 horas"
+          },
+          {
+            "name": "Integración de sistemas y APIs",
+            "solves": "Herramientas que no se hablan entre sí y obligan a copiar datos"
+          },
+          {
+            "name": "Scraping y carga de datos",
+            "solves": "Información dispersa en webs, PDFs o planillas"
+          }
+        ]
+      },
+      {
+        "id": "data",
+        "title": "Backend, datos y métricas",
+        "items": [
+          {
+            "name": "APIs REST",
+            "solves": "Conectar tu app, tu web y otros servicios de forma segura"
+          },
+          {
+            "name": "Diseño de bases de datos",
+            "solves": "Datos desordenados, duplicados o difíciles de consultar"
+          },
+          {
+            "name": "Dashboards e indicadores",
+            "solves": "Tenés datos pero nadie sabe qué está pasando"
+          }
+        ]
+      },
+      {
+        "id": "support",
+        "title": "Soporte y continuidad",
+        "items": [
+          {
+            "name": "Deploy y hosting",
+            "solves": "Tenés el sitio hecho pero no está publicado"
+          },
+          {
+            "name": "Mantenimiento",
+            "solves": "Que el sitio siga funcionando y actualizado"
+          },
+          {
+            "name": "Mejoras y nuevas funciones",
+            "solves": "Cambios que se quedaron sin hacer"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -6,16 +6,20 @@
     "experience": "Experience",
     "contact": "Contact",
     "menu": "Menu",
-    "close": "Close"
+    "close": "Close",
+    "services": "Services"
   },
   "hero": {
     "greeting": "Hi, I'm",
     "name": "Brian Baldeón",
     "role": "Digital Technologies Graduate",
-    "tagline": "Full Stack Developer specialized in building scalable digital solutions with React, Node.js, Python and Artificial Intelligence.",
-    "cta_contact": "Contact me",
-    "cta_projects": "View projects",
-    "available": "Available for new projects"
+    "tagline": "Bachelor in Digital Technologies. I build websites, web apps and AI automations that solve real business problems.",
+    "cta_contact": "Get in touch",
+    "cta_projects": "View my work",
+    "available": "Available for new projects",
+    "eyebrow": "Full Stack Developer · AI & Automation",
+    "first_name": "Brian",
+    "last_name": "Baldeón"
   },
   "about": {
     "title": "About me",
@@ -25,20 +29,45 @@
     "p3": "Passionate about continuous learning, clean code and architectures that scale.",
     "stat_projects": "Projects",
     "stat_years": "Years exp.",
-    "stat_techs": "Technologies"
+    "stat_techs": "Technologies",
+    "facts": [
+      {
+        "label": "Location",
+        "value": "Argentina · Remote work"
+      },
+      {
+        "label": "Experience",
+        "value": "3+ years"
+      },
+      {
+        "label": "Education",
+        "value": "B.A. in Digital Technologies (UNICABA) · Web Development Technician (UNER)"
+      },
+      {
+        "label": "Focus",
+        "value": "Full stack, AI and automation"
+      }
+    ]
   },
   "skills": {
-    "title": "Skills",
-    "subtitle": "My tech stack",
+    "title": "Skills and technologies",
+    "subtitle": "The tools I work with every day.",
     "frontend": "Frontend",
     "backend": "Backend",
     "databases": "Databases",
     "cloud": "Cloud & AI",
-    "languages": "Languages"
+    "languages": "Languages",
+    "proficiency": "Proficiency",
+    "learning": "Continuously learning and improving",
+    "levels": {
+      "expert": "Expert",
+      "advanced": "Advanced",
+      "intermediate": "Intermediate"
+    }
   },
   "projects": {
-    "title": "Projects",
-    "subtitle": "Featured work",
+    "title": "Featured projects",
+    "subtitle": "Other projects",
     "view_code": "View code",
     "view_demo": "View demo",
     "items": {
@@ -58,7 +87,49 @@
         "title": "n8n Automations",
         "description": "Automated workflows for scraping, CRM and notifications."
       }
-    }
+    },
+    "demos": {
+      "title": "Landing pages for small businesses",
+      "subtitle": "Demos for nail studios: three styles and three stacks, with WhatsApp booking, Instagram, and courses paid through Mercado Pago.",
+      "badge": "Demo",
+      "soon": "Live demo coming soon",
+      "prev": "Previous",
+      "next": "Next",
+      "goto": "Go to demo",
+      "items": {
+        "nails1": {
+          "title": "Lumière Nails",
+          "description": "Minimal, ultra-light landing page: near-instant loading and great SEO, ideal for a studio just getting started.",
+          "features": [
+            "Direct booking via WhatsApp and Instagram",
+            "Services with prices and courses paid through Mercado Pago",
+            "Images automatically optimized to WebP",
+            "Visitor metrics with Cloudflare Analytics"
+          ]
+        },
+        "nails2": {
+          "title": "Rosé Studio",
+          "description": "Editorial site with smooth animations, page transitions, and a large gallery designed to showcase the work.",
+          "features": [
+            "Filterable gallery with zoomable lightbox",
+            "Animated page transitions (View Transitions)",
+            "Booking form that sends the request via WhatsApp",
+            "Scroll animations and a reviews carousel"
+          ]
+        },
+        "nails3": {
+          "title": "Atelier Noir",
+          "description": "Luxury look for boutique studios with an academy: accessible components and a premium experience on any screen.",
+          "features": [
+            "Courses organized in tabs with online enrollment",
+            "FAQ accordion",
+            "Carousels for featured work and reviews",
+            "Lightbox gallery with subtle animations"
+          ]
+        }
+      }
+    },
+    "view_all": "View all"
   },
   "experience": {
     "title": "Experience",
@@ -92,16 +163,125 @@
     "email": "Email",
     "email_placeholder": "your@email.com",
     "message": "Message",
-    "message_placeholder": "Tell me about your project...",
+    "message_placeholder": "What do you need to solve? What's your idea?",
     "send": "Send message",
     "sending": "Sending...",
     "success": "Message sent! I'll reply soon.",
     "error": "Something went wrong. Reach me directly on WhatsApp or email.",
     "or": "or",
-    "whatsapp": "Chat on WhatsApp"
+    "whatsapp": "Chat on WhatsApp",
+    "info_title": "Contact information",
+    "info_subtitle": "Feel free to reach out through any of these channels.",
+    "together_title": "Let's work together",
+    "together_text": "Whether you have a project in mind or just want to connect, I'd love to hear from you. I'm always open to new projects and ideas.",
+    "form_title": "Tell me about your project",
+    "form_subtitle": "Fill this in and I'll reply personally, usually within 24 business hours.",
+    "company": "Company",
+    "phone": "Phone",
+    "optional": "optional",
+    "interest": "What are you interested in?",
+    "interest_placeholder": "Not sure yet",
+    "interests": [
+      "Landing page or website",
+      "Custom web application",
+      "Automation / AI",
+      "Backend or database",
+      "Maintenance or support",
+      "Other"
+    ]
   },
   "footer": {
     "rights": "All rights reserved.",
-    "built": "Built with React + Vite + Tailwind"
+    "built": "Designed and built with React and Tailwind"
+  },
+  "services": {
+    "title": "How I can help you",
+    "subtitle": "Every service starts from a problem, not a technology. If yours isn't on the list, write to me and we'll figure it out.",
+    "col_service": "Service",
+    "col_solves": "What it solves",
+    "cta": "Ask about it",
+    "note": "Scope, timing and price depend on each case: tell me yours and I'll send you a quote.",
+    "groups": [
+      {
+        "id": "web",
+        "title": "Websites and web apps",
+        "items": [
+          {
+            "name": "Landing page for small businesses",
+            "solves": "A fast, good-looking online presence that turns visits into inquiries"
+          },
+          {
+            "name": "Company website",
+            "solves": "Showing your business or service with a professional image"
+          },
+          {
+            "name": "Online store",
+            "solves": "Selling online with integrated payments"
+          },
+          {
+            "name": "Custom web application",
+            "solves": "An internal process that lives in spreadsheets, paper or chats"
+          }
+        ]
+      },
+      {
+        "id": "automation",
+        "title": "Automation and AI",
+        "items": [
+          {
+            "name": "n8n workflows",
+            "solves": "Repetitive tasks someone does by hand every day"
+          },
+          {
+            "name": "Chatbots and AI agents",
+            "solves": "Answering frequent questions 24/7"
+          },
+          {
+            "name": "System and API integrations",
+            "solves": "Tools that don't talk to each other and force you to copy data"
+          },
+          {
+            "name": "Scraping and data loading",
+            "solves": "Information scattered across websites, PDFs or spreadsheets"
+          }
+        ]
+      },
+      {
+        "id": "data",
+        "title": "Backend, data and metrics",
+        "items": [
+          {
+            "name": "REST APIs",
+            "solves": "Connecting your app, website and other services securely"
+          },
+          {
+            "name": "Database design",
+            "solves": "Messy, duplicated or hard-to-query data"
+          },
+          {
+            "name": "Dashboards and KPIs",
+            "solves": "You have data but nobody knows what's going on"
+          }
+        ]
+      },
+      {
+        "id": "support",
+        "title": "Support and continuity",
+        "items": [
+          {
+            "name": "Deploy and hosting",
+            "solves": "Your site is built but not published"
+          },
+          {
+            "name": "Maintenance",
+            "solves": "Keeping the site running and up to date"
+          },
+          {
+            "name": "Improvements and new features",
+            "solves": "Changes that never got done"
+          }
+        ]
+      }
+    ]
   }
 }
