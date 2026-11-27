@@ -13,9 +13,14 @@ export const prefersReducedMotion = () =>
  * Con `once` (por defecto REVEAL_ONCE) se queda visible después de aparecer.
  * Con "reducir movimiento" activado, es visible siempre.
  */
-export const useIntersection = ({ once = REVEAL_ONCE, threshold = 0.15, rootMargin = VIEW_ZONE } = {}) => {
+export const useIntersection = ({
+  once = REVEAL_ONCE,
+  threshold = 0.15,
+  rootMargin = VIEW_ZONE,
+  initiallyVisible = false, // arranca visible (p. ej. destino de una view transition)
+} = {}) => {
   const ref = useRef(null)
-  const [state, setState] = useState(() => ({ visible: prefersReducedMotion(), from: 'below' }))
+  const [state, setState] = useState(() => ({ visible: initiallyVisible || prefersReducedMotion(), from: 'below' }))
 
   useEffect(() => {
     const element = ref.current

@@ -29,7 +29,7 @@ const switchLanguage = (i18n) => {
   document.startViewTransition(change).finished.finally(() => root.classList.remove('lang-transition'))
 }
 
-const Toggles = ({ onClick }) => {
+export const Toggles = ({ onClick }) => {
   const { i18n } = useTranslation()
   const { theme, toggleTheme } = useTheme()
   return (

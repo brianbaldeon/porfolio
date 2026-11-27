@@ -127,7 +127,8 @@
             "Lightbox gallery with subtle animations"
           ]
         }
-      }
+      },
+      "see_all": "See all demos"
     },
     "view_all": "View all"
   },
@@ -283,5 +284,21 @@
         ]
       }
     ]
+  },
+  "demosPage": {
+    "title": "Landing pages for nail studios",
+    "eyebrow": "Demos · Pick your style",
+    "intro": "Three proposals with different styles and technologies. All include WhatsApp booking, Instagram, services with prices, courses paid through Mercado Pago and a map. Open each one, try it on your phone and pick the one that best fits your brand: then we adapt it with your photos, colors and copy.",
+    "back": "Back to portfolio",
+    "open": "Open live demo",
+    "styles": {
+      "nails1": "Minimal · warm · ultra light",
+      "nails2": "Editorial · pink · with animations and gallery",
+      "nails3": "Luxury · dark and gold · with academy"
+    },
+    "cta_title": "Did you like one?",
+    "cta_text": "Tell me which one you picked and we'll build it with your identity: your photos, services and prices. We can also combine what you like most from each.",
+    "cta_whatsapp": "Message me on WhatsApp",
+    "cta_contact": "Go to the contact form"
   }
 }

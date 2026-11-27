@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { HiChevronLeft, HiChevronRight, HiArrowUpRight, HiCheck } from 'react-icons/hi2'
-import { demosData } from '../../data/demos'
+import { HiChevronLeft, HiChevronRight, HiArrowUpRight, HiArrowRight, HiCheck } from 'react-icons/hi2'
+import { demosData, DEMOS_PATH } from '../../data/demos'
+import DeviceMockup from './DeviceMockup'
 
 const AUTOPLAY_MS = 7000
 
@@ -76,41 +77,14 @@ const DemosCarousel = () => {
                 aria-label={`${i + 1} / ${total}`}
                 aria-hidden={!active}
               >
-                {/* Mockups: navegador + celular */}
-                <div className="relative pb-10 pr-10 sm:pb-12 sm:pr-16">
-                  <div
-                    className="absolute -left-6 -top-6 h-40 w-40 rounded-full opacity-30 blur-3xl"
-                    style={{ backgroundColor: demo.color }}
-                  />
-                  <div className="relative overflow-hidden rounded-xl border border-paper-line bg-paper shadow-card dark:border-white/10">
-                    <div className="flex items-center gap-1.5 border-b border-paper-line bg-paper-light px-3 py-2 dark:border-white/10 dark:bg-ink-deep">
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-                      <span className="ml-3 truncate rounded bg-paper px-3 py-0.5 font-mono text-[10px] text-ink-soft dark:bg-ink-light dark:text-paper/60">
-                        {demo.host}
-                      </span>
-                    </div>
-                    <img
-                      src={demo.desktop}
-                      alt={`${item.title} — desktop`}
-                      width={1200}
-                      height={750}
-                      loading={i === 0 ? 'eager' : 'lazy'}
-                      className="aspect-[16/10] w-full object-cover object-top"
-                    />
-                  </div>
-                  <div className="absolute bottom-0 right-0 w-[26%] min-w-[90px] max-w-[150px] rounded-[1.4rem] border-[5px] border-ink bg-ink shadow-card-hover">
-                    <img
-                      src={demo.mobile}
-                      alt={`${item.title} — mobile`}
-                      width={500}
-                      height={1080}
-                      loading="lazy"
-                      className="aspect-[500/1080] w-full rounded-[1rem] object-cover object-top"
-                    />
-                  </div>
-                </div>
+                {/* Mockups: navegador + celular. Solo la slide activa lleva nombre de
+                    view transition, así su captura "vuela" a la página /demos. */}
+                <DeviceMockup
+                  demo={demo}
+                  title={item.title}
+                  eager={i === 0}
+                  vtName={active ? `demo-shot-${demo.id}` : undefined}
+                />
 
                 {/* Texto */}
                 <div>
@@ -180,6 +154,13 @@ const DemosCarousel = () => {
         <button onClick={next} aria-label={t('projects.demos.next')} className={arrow}>
           <HiChevronRight className="h-5 w-5" />
         </button>
+      </div>
+
+      <div className="mt-6 text-center">
+        <a href={`${DEMOS_PATH}#${demosData[index].id}`} className="btn-outline group">
+          {t('projects.demos.see_all')}
+          <HiArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </a>
       </div>
     </div>
   )

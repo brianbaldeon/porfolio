@@ -127,7 +127,8 @@
             "Galería con lightbox y animaciones sutiles"
           ]
         }
-      }
+      },
+      "see_all": "Ver todas las demos"
     },
     "view_all": "Ver todos"
   },
@@ -283,5 +284,21 @@
         ]
       }
     ]
+  },
+  "demosPage": {
+    "title": "Landing pages para estudios de uñas",
+    "eyebrow": "Demos · Elegí tu estilo",
+    "intro": "Tres propuestas con estilos y tecnologías distintas. Todas incluyen reservas por WhatsApp, Instagram, servicios con precios, cursos con pago por Mercado Pago y mapa. Abrí cada una, probala en tu celular y elegí la que más vaya con tu marca: después la adaptamos con tus fotos, colores y textos.",
+    "back": "Volver al portfolio",
+    "open": "Ver demo en vivo",
+    "styles": {
+      "nails1": "Minimalista · cálido · ultra liviano",
+      "nails2": "Editorial · rosado · con animaciones y galería",
+      "nails3": "Lujo · oscuro y dorado · con academia"
+    },
+    "cta_title": "¿Te gustó alguna?",
+    "cta_text": "Contame cuál elegiste y la armamos con tu identidad: tus fotos, tus servicios y tus precios. También podemos combinar lo que más te guste de cada una.",
+    "cta_whatsapp": "Escribime por WhatsApp",
+    "cta_contact": "Ir al formulario de contacto"
   }
 }

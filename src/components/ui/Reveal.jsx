@@ -44,12 +44,13 @@ const Reveal = ({
   duration = DURATION,
   distance = DISTANCE,
   once,
+  initiallyVisible = false,
   className = '',
   style,
   children,
   ...props
 }) => {
-  const [ref, visible, from] = useIntersection(once === undefined ? undefined : { once })
+  const [ref, visible, from] = useIntersection({ ...(once === undefined ? {} : { once }), initiallyVisible })
   const dir = from === 'above' ? -1 : 1
   const hiddenStyle = { opacity: 0, ...(variants[variant] || variants.up)(distance, dir) }
 

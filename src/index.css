@@ -107,10 +107,47 @@
   initial-value: 0px;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
+.moon-transition::view-transition-old(root),
+.moon-transition::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* ---------- Transición entre páginas (portfolio ⇄ /demos) ----------
+   Navegaciones del mismo sitio con view transition: la página vieja se desvanece,
+   la nueva sube, y la captura de la demo "vuela"
+   del carrusel a su tarjeta (comparten view-transition-name: demo-shot-<id>). */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: page-out 280ms ease-in both;
+}
+::view-transition-new(root) {
+  animation: page-in 520ms cubic-bezier(0.33, 1, 0.68, 1) 80ms both;
+}
+::view-transition-group(*) {
+  animation-duration: 650ms;
+  animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 /* Cambio de idioma: el texto viejo se desenfoca y sube, el nuevo aparece desde abajo */
