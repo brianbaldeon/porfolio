@@ -18,7 +18,7 @@ const Experience = () => {
           {experienceData.map((exp, i) => {
             const item = t(`experience.items.${exp.id}`, { returnObjects: true })
             return (
-              <Reveal as="li" key={exp.id} variant="left" delay={i * 120} className="relative mb-10 pl-8 last:mb-0 md:pl-12">
+              <Reveal as="li" key={exp.id} variant="tilt-left" delay={i * 120} className="relative mb-10 pl-8 last:mb-0 md:pl-12">
                 <span className="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-[3px] border-paper bg-gold ring-4 ring-gold/20 dark:border-ink-deep" />
                 <div className="grid gap-2 md:grid-cols-[180px_1fr] md:gap-8">
                   <p className="font-mono text-xs font-medium uppercase tracking-wider text-gold-dark dark:text-gold">

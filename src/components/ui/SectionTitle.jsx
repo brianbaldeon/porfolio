@@ -2,9 +2,11 @@ import { useIntersection } from '../../hooks/useIntersection'
 
 // Encabezado numerado: "BB · 01" + título cuyo subrayado se dibuja al aparecer.
 const SectionTitle = ({ number, title, subtitle, action }) => {
-  const [ref, visible] = useIntersection()
+  const [ref, visible, from] = useIntersection()
   const base = 'transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]'
-  const show = visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+  const show = visible
+    ? 'translate-y-0 opacity-100'
+    : `${from === 'above' ? '-translate-y-6' : 'translate-y-6'} opacity-0`
 
   return (
     <div ref={ref} className="mb-12 flex flex-wrap items-end justify-between gap-4 md:mb-14">

@@ -16,7 +16,7 @@ function App() {
       <div className="min-h-screen bg-paper text-ink transition-colors duration-300 dark:bg-ink-deep dark:text-paper">
         <ScrollProgress />
         <Navbar />
-        <main>
+        <main className="overflow-x-clip">
           <Hero />
           <About />
           <Services />

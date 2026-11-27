@@ -1,40 +1,47 @@
 import { useEffect, useRef, useState } from 'react'
+import { REVEAL_ONCE } from '../config/motion'
 
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 /**
- * Devuelve [ref, visible]. `visible` pasa a true la primera vez que el elemento
- * entra en pantalla (un poco antes del borde inferior, para que se note la animación).
- * Con "reducir movimiento" activado, es visible desde el inicio.
+ * Devuelve [ref, visible, from].
+ *  - visible: true mientras el elemento está en pantalla.
+ *  - from: 'below' | 'above' → por dónde está (o por dónde salió) el elemento,
+ *    para animarlo en la dirección del scroll.
+ * Con `once` (por defecto REVEAL_ONCE) se queda visible después de aparecer.
+ * Con "reducir movimiento" activado, es visible siempre.
  */
-export const useIntersection = (options = {}) => {
+export const useIntersection = ({ once = REVEAL_ONCE, threshold = 0.15, rootMargin = '0px 0px -8% 0px' } = {}) => {
   const ref = useRef(null)
-  const [isVisible, setIsVisible] = useState(prefersReducedMotion)
+  const [state, setState] = useState(() => ({ visible: prefersReducedMotion(), from: 'below' }))
 
   useEffect(() => {
     const element = ref.current
-    if (!element || isVisible) return
+    if (!element || prefersReducedMotion()) return
     if (!('IntersectionObserver' in window)) {
-      setIsVisible(true)
+      setState({ visible: true, from: 'below' })
       return
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-          observer.disconnect()
+        const from = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0) ? 'above' : 'below'
+        if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
+          setState({ visible: true, from })
+          if (once) observer.disconnect()
+        } else if (!entry.isIntersecting) {
+          // solo se oculta cuando salió del todo: evita parpadeos en los bordes
+          setState({ visible: false, from })
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px', ...options }
+      { threshold: [0, threshold], rootMargin }
     )
 
     observer.observe(element)
     return () => observer.disconnect()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [once, threshold, rootMargin])
 
-  return [ref, isVisible]
+  return [ref, state.visible, state.from]
 }

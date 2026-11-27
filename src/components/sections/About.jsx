@@ -27,7 +27,7 @@ const About = () => {
         <div className="grid gap-12 md:grid-cols-[1.25fr_1fr] md:gap-16">
           <div className="space-y-5 text-[15px] leading-relaxed text-ink-soft dark:text-paper/75 md:text-base">
             {['p1', 'p2', 'p3'].map((p, i) => (
-              <Reveal as="p" key={p} delay={i * 120}>
+              <Reveal as="p" key={p} variant="blur" delay={i * 120}>
                 {t(`about.${p}`)}
               </Reveal>
             ))}

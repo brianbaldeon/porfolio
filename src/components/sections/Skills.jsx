@@ -11,15 +11,15 @@ const levelKey = (n) => (n >= 90 ? 'expert' : n >= 80 ? 'advanced' : 'intermedia
 
 // Tarjeta de skill: entra escalonada y su barra se llena cuando aparece en pantalla.
 const SkillCard = ({ skill, color, index, t }) => {
-  const [ref, visible] = useIntersection()
+  const [ref, visible, from] = useIntersection()
   const Icon = skill.icon
   const delay = index * 90
   return (
     <div
       ref={ref}
-      style={{ animationDelay: `${delay}ms` }}
-      className={`panel p-5 transition duration-300 hover:-translate-y-1 hover:shadow-card-hover ${
-        visible ? 'animate-fade-up' : 'opacity-0'
+      style={{ transitionDelay: visible ? `${delay}ms` : '0ms' }}
+      className={`panel p-5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-card-hover ${
+        visible ? 'translate-y-0 opacity-100' : `${from === 'above' ? '-translate-y-10' : 'translate-y-10'} opacity-0`
       }`}
     >
       <div className="flex items-center gap-3">

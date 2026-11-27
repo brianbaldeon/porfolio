@@ -9,7 +9,8 @@ const CountUp = ({ value, duration = 1400, className = '' }) => {
   const [n, setN] = useState(prefersReducedMotion() ? end : 0)
 
   useEffect(() => {
-    if (!visible || prefersReducedMotion()) return setN(end)
+    if (prefersReducedMotion()) return setN(end)
+    if (!visible) return setN(0) // fuera de pantalla vuelve a 0 y cuenta de nuevo al reaparecer
     let raf
     const start = performance.now()
     const tick = (now) => {
