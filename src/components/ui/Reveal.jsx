@@ -1,5 +1,5 @@
 import { useIntersection } from '../../hooks/useIntersection'
-import { DURATION, DISTANCE, EASING } from '../../config/motion'
+import { DURATION, DISTANCE, EASING, EXIT_DURATION } from '../../config/motion'
 
 /**
  * Estado oculto de cada variante (transform + filtro). `dir` es 1 si el elemento
@@ -60,7 +60,7 @@ const Reveal = ({
       style={{
         ...(visible ? shown : hiddenStyle),
         transitionProperty: 'opacity, transform, filter',
-        transitionDuration: `${duration}ms`,
+        transitionDuration: `${visible ? duration : EXIT_DURATION}ms`,
         transitionTimingFunction: EASING,
         // el escalonado solo al aparecer; al ocultarse lo hace enseguida
         transitionDelay: visible ? `${delay}ms` : '0ms',
