@@ -10,6 +10,12 @@
     scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* fondo también en <html> para que no aparezca un borde blanco al hacer overscroll */
+    @apply bg-paper;
+  }
+
+  html.dark {
+    @apply bg-ink-deep;
   }
 
   body {

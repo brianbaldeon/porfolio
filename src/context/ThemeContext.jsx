@@ -13,6 +13,11 @@ const readSavedTheme = () => {
 
 const applyTheme = (theme) => {
   document.documentElement.classList.toggle('dark', theme === 'dark')
+
+  // color de la barra del navegador en el celular
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#34495e' : '#ecf0f1')
+
   try {
     localStorage.setItem('theme', theme)
   } catch {
