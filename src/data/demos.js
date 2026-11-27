@@ -12,7 +12,7 @@ import nails3m from '../assets/demos/nails-3-mobile.webp'
 export const demosData = [
   {
     id: 'nails1',
-    url: '', // pendiente: dominio público del proyecto de Lumière (demo-1-astro)
+    url: 'https://nails-demo-six.vercel.app',
     desktop: nails1,
     mobile: nails1m,
     color: '#8a6a52',
