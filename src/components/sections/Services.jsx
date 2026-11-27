@@ -19,7 +19,12 @@ const Services = () => {
           {groups.map((g, gi) => {
             const Icon = icons[g.id]
             return (
-              <Reveal key={g.id} delay={(gi % 2) * 120} className="panel p-6">
+              <Reveal
+                key={g.id}
+                variant={gi % 2 ? 'right' : 'left'}
+                delay={(gi % 2) * 120}
+                className="panel p-6 hover:-translate-y-1 hover:shadow-card-hover"
+              >
                 <div className="mb-4 flex items-center gap-3">
                   <span className="grid h-10 w-10 place-items-center rounded-md bg-ink text-gold dark:bg-ink-deep">
                     <Icon className="h-5 w-5" />
@@ -35,11 +40,17 @@ const Services = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {g.items.map((it) => (
-                      <tr key={it.name} className="border-t border-paper-line align-top dark:border-white/10">
+                    {g.items.map((it, i) => (
+                      <Reveal
+                        as="tr"
+                        key={it.name}
+                        variant="fade"
+                        delay={250 + i * 110}
+                        className="border-t border-paper-line align-top dark:border-white/10"
+                      >
                         <td className="py-3 pr-4 font-semibold text-ink dark:text-paper">{it.name}</td>
                         <td className="py-3 text-ink-soft dark:text-paper/70">{it.solves}</td>
-                      </tr>
+                      </Reveal>
                     ))}
                   </tbody>
                 </table>
@@ -55,7 +66,9 @@ const Services = () => {
           })}
         </div>
 
-        <p className="mt-8 text-sm text-ink-soft dark:text-paper/60">{t('services.note')}</p>
+        <Reveal as="p" variant="fade" className="mt-8 text-sm text-ink-soft dark:text-paper/60">
+          {t('services.note')}
+        </Reveal>
       </div>
     </section>
   )

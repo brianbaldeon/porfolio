@@ -55,7 +55,7 @@ const Contact = () => {
         <SectionTitle number={6} title={t('contact.title')} />
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <Reveal className="panel flex flex-col p-6 sm:p-8">
+          <Reveal variant="left" className="panel flex flex-col p-6 sm:p-8">
             <h3 className="text-xl font-bold">{t('contact.info_title')}</h3>
             <p className="mt-1 text-sm text-ink-soft dark:text-paper/60">{t('contact.info_subtitle')}</p>
 
@@ -86,7 +86,7 @@ const Contact = () => {
             </div>
           </Reveal>
 
-          <Reveal delay={120} className="panel p-6 sm:p-8">
+          <Reveal variant="right" delay={120} className="panel p-6 sm:p-8">
             <h3 className="text-xl font-bold">{t('contact.form_title')}</h3>
             <p className="mt-1 text-sm text-ink-soft dark:text-paper/60">{t('contact.form_subtitle')}</p>
 

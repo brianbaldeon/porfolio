@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { HiSun, HiMoon, HiMenu, HiX } from 'react-icons/hi'
 import { useTheme } from '../../context/ThemeContext'
@@ -16,6 +17,18 @@ export const Logo = ({ className = '' }) => (
   </span>
 )
 
+// Cambia el idioma con una view transition: el texto viejo se desenfoca y el nuevo aparece.
+const switchLanguage = (i18n) => {
+  const next = i18n.language === 'es' ? 'en' : 'es'
+  const change = () => flushSync(() => i18n.changeLanguage(next))
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  if (!document.startViewTransition || reduced) return change()
+
+  const root = document.documentElement
+  root.classList.add('lang-transition')
+  document.startViewTransition(change).finished.finally(() => root.classList.remove('lang-transition'))
+}
+
 const Toggles = ({ onClick }) => {
   const { i18n } = useTranslation()
   const { theme, toggleTheme } = useTheme()
@@ -23,7 +36,7 @@ const Toggles = ({ onClick }) => {
     <div className="flex items-center gap-1">
       <button
         onClick={() => {
-          i18n.changeLanguage(i18n.language === 'es' ? 'en' : 'es')
+          switchLanguage(i18n)
           onClick?.()
         }}
         className="rounded-md px-2.5 py-1.5 text-xs font-bold uppercase tracking-wider text-paper/80 transition hover:bg-white/10 hover:text-gold"

@@ -113,6 +113,47 @@
   mix-blend-mode: normal;
 }
 
+/* Cambio de idioma: el texto viejo se desenfoca y sube, el nuevo aparece desde abajo */
+.lang-transition::view-transition-old(root) {
+  animation: lang-out 260ms ease-in both;
+}
+.lang-transition::view-transition-new(root) {
+  animation: lang-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+@keyframes lang-out {
+  to {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(-6px);
+  }
+}
+@keyframes lang-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(8px);
+  }
+}
+
+/* Línea de la experiencia: se dibuja a medida que se scrollea (scroll-driven animations).
+   En navegadores sin soporte se muestra completa. */
+@supports (animation-timeline: view()) {
+  .timeline-draw {
+    transform-origin: top;
+    animation: timeline-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 60%;
+  }
+  @keyframes timeline-grow {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}
+
 .moon-transition::view-transition-new(root) {
   /* círculo principal MENOS un círculo desplazado = luna creciente */
   -webkit-mask-image:

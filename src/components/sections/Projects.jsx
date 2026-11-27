@@ -24,22 +24,26 @@ const Projects = () => {
         />
 
         {/* Demos para clientes */}
-        <Reveal className="mb-16">
-          <div className="mb-6">
+        <div className="mb-16">
+          <Reveal className="mb-6">
             <h3 className="font-display text-2xl md:text-3xl">{t('projects.demos.title')}</h3>
             <p className="mt-2 max-w-3xl text-ink-soft dark:text-paper/70">{t('projects.demos.subtitle')}</p>
-          </div>
-          <DemosCarousel />
-        </Reveal>
+          </Reveal>
+          <Reveal variant="scale" delay={150} duration={1000}>
+            <DemosCarousel />
+          </Reveal>
+        </div>
 
         {/* Otros proyectos */}
-        <h3 className="mb-6 font-display text-2xl md:text-3xl">{t('projects.subtitle')}</h3>
+        <Reveal as="h3" className="mb-6 font-display text-2xl md:text-3xl">
+          {t('projects.subtitle')}
+        </Reveal>
         <div className="grid gap-6 sm:grid-cols-2">
           {projectsData.map((project, i) => {
             const item = t(`projects.items.${project.id}`, { returnObjects: true })
             const hasDemo = project.demo && project.demo !== '#'
             return (
-              <Reveal key={project.id} delay={(i % 2) * 120}>
+              <Reveal key={project.id} delay={(i % 2) * 150 + Math.floor(i / 2) * 80}>
                 <article className="panel group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-card-hover">
                   <div
                     className="relative grid h-36 place-items-center overflow-hidden bg-ink"

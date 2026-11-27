@@ -3,9 +3,47 @@ import { useTranslation } from 'react-i18next'
 import { HiAcademicCap } from 'react-icons/hi2'
 import SectionTitle from '../ui/SectionTitle'
 import Reveal from '../ui/Reveal'
+import CountUp from '../ui/CountUp'
+import { useIntersection } from '../../hooks/useIntersection'
 import { useSkills } from '../../data/skills'
 
 const levelKey = (n) => (n >= 90 ? 'expert' : n >= 80 ? 'advanced' : 'intermediate')
+
+// Tarjeta de skill: entra escalonada y su barra se llena cuando aparece en pantalla.
+const SkillCard = ({ skill, color, index, t }) => {
+  const [ref, visible] = useIntersection()
+  const Icon = skill.icon
+  const delay = index * 90
+  return (
+    <div
+      ref={ref}
+      style={{ animationDelay: `${delay}ms` }}
+      className={`panel p-5 transition duration-300 hover:-translate-y-1 hover:shadow-card-hover ${
+        visible ? 'animate-fade-up' : 'opacity-0'
+      }`}
+    >
+      <div className="flex items-center gap-3">
+        <span className="grid h-11 w-11 place-items-center rounded-lg bg-paper dark:bg-ink-deep">
+          <Icon className="h-6 w-6" style={{ color }} />
+        </span>
+        <div>
+          <p className="font-bold">{skill.name}</p>
+          <p className="text-xs text-ink-soft dark:text-paper/60">{t(`skills.levels.${levelKey(skill.level)}`)}</p>
+        </div>
+      </div>
+      <div className="mt-5 flex items-center justify-between text-xs text-ink-soft dark:text-paper/60">
+        <span>{t('skills.proficiency')}</span>
+        {visible ? <CountUp value={`${skill.level}%`} duration={1200} /> : <span>0%</span>}
+      </div>
+      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-paper-line dark:bg-white/10">
+        <div
+          className="h-full rounded-full bg-ink transition-[width] duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] dark:bg-gold"
+          style={{ width: visible ? `${skill.level}%` : '0%', transitionDelay: `${delay + 150}ms` }}
+        />
+      </div>
+    </div>
+  )
+}
 
 const Skills = () => {
   const { t } = useTranslation()
@@ -37,34 +75,10 @@ const Skills = () => {
             ))}
           </div>
 
-          <div key={active} role="tabpanel" className="grid animate-fade-in gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {current.items.map((skill) => {
-              const Icon = skill.icon
-              const lvl = levelKey(skill.level)
-              return (
-                <div key={skill.name} className="panel p-5 transition duration-300 hover:-translate-y-1 hover:shadow-card-hover">
-                  <div className="flex items-center gap-3">
-                    <span className="grid h-11 w-11 place-items-center rounded-lg bg-paper dark:bg-ink-deep">
-                      <Icon className="h-6 w-6" style={{ color: current.color }} />
-                    </span>
-                    <div>
-                      <p className="font-bold">{skill.name}</p>
-                      <p className="text-xs text-ink-soft dark:text-paper/60">{t(`skills.levels.${lvl}`)}</p>
-                    </div>
-                  </div>
-                  <div className="mt-5 flex items-center justify-between text-xs text-ink-soft dark:text-paper/60">
-                    <span>{t('skills.proficiency')}</span>
-                    <span>{skill.level}%</span>
-                  </div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-paper-line dark:bg-white/10">
-                    <div
-                      className="h-full rounded-full bg-ink transition-all duration-1000 dark:bg-gold"
-                      style={{ width: `${skill.level}%` }}
-                    />
-                  </div>
-                </div>
-              )
-            })}
+          <div key={active} role="tabpanel" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {current.items.map((skill, i) => (
+              <SkillCard key={skill.name} skill={skill} color={current.color} index={i} t={t} />
+            ))}
           </div>
 
           <p className="mx-auto mt-8 flex w-fit items-center gap-2 rounded-full border border-paper-line bg-paper px-4 py-1.5 text-xs text-ink-soft dark:border-white/10 dark:bg-ink-deep dark:text-paper/60">

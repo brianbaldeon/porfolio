@@ -36,8 +36,21 @@ export default {
         'fade-in': 'fadeIn 0.8s ease-out both',
         'fade-up': 'fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) both',
         'spin-in': 'spinIn 0.6s cubic-bezier(0.22,1,0.36,1) both',
+        'line-in': 'lineIn 1.2s cubic-bezier(0.65,0,0.35,1) both',
+        letters: 'letters 1.2s cubic-bezier(0.22,1,0.36,1) both',
+        'photo-in': 'photoIn 1.1s cubic-bezier(0.22,1,0.36,1) both',
       },
       keyframes: {
+        lineIn: { '0%': { transform: 'scaleX(0)' }, '100%': { transform: 'scaleX(1)' } },
+        letters: {
+          '0%': { opacity: '0', letterSpacing: '1.2em' },
+          '100%': { opacity: '1', letterSpacing: '0.55em' },
+        },
+        photoIn: {
+          '0%': { opacity: '0', transform: 'translateY(30px) rotate(-3deg) scale(0.94)' },
+          '60%': { opacity: '1' },
+          '100%': { opacity: '1', transform: 'none' },
+        },
         spinIn: {
           '0%': { opacity: '0', transform: 'rotate(-120deg) scale(0.4)' },
           '100%': { opacity: '1', transform: 'rotate(0) scale(1)' },
